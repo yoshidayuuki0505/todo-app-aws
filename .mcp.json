@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "ssh-ec2": {
+      "command": "ssh",
+      "args": [
+        "-i", "/Users/yoshidayuuki/claude/claude x aws TODOapps/todo-app-key.pem",
+        "-o", "StrictHostKeyChecking=no",
+        "ec2-user@57.180.216.11",
+        "bash"
+      ]
+    }
+  }
+}
