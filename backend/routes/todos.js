@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { pool } = require('../db');
+const { sendTodoNotification } = require('../email');
 
 // GET /api/todos
 router.get('/', async (req, res) => {
@@ -23,7 +24,9 @@ router.post('/', async (req, res) => {
       'INSERT INTO todos (title) VALUES ($1) RETURNING *',
       [title.trim()]
     );
-    res.status(201).json(result.rows[0]);
+    const newTodo = result.rows[0];
+    res.status(201).json(newTodo);
+    sendTodoNotification(newTodo);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
